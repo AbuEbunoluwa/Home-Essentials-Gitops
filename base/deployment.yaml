@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketplace-api
+spec:
+  replicas: 1 # Default
+  selector:
+    matchLabels:
+      app: marketplace-api
+  template:
+    metadata:
+      labels:
+        app: marketplace-api
+    spec:
+      containers:
+      - name: api
+        image: abuebunoluwa/marketplace-api:latest # Placeholder image
+        ports:
+        - containerPort: 8000
